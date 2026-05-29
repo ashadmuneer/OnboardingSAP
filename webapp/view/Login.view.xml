@@ -1,0 +1,20 @@
+<mvc:View
+  controllerName="employee.onboarding.employee.onboarding.controller.Login"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <VBox class="sapUiMediumMargin" width="300px" alignItems="Center">
+
+    <Title text="Login"/>
+
+    <Input id="email" placeholder="Email" width="100%"/>
+    <Input id="password" type="Password" placeholder="Password" width="100%"/>
+
+    <Button text="Login" press=".onLogin" type="Emphasized" width="100%"/>
+
+    <Button text="Create Account" press=".goSignup" width="100%"/>
+
+  </VBox>
+
+</mvc:View>
+``

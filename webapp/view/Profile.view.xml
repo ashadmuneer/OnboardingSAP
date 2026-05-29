@@ -1,0 +1,28 @@
+<mvc:View
+  controllerName="employee.onboarding.employee.onboarding.controller.Profile"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+<VBox class="sapUiMediumMargin">
+
+  <Toolbar>
+    <Title text="My Profile"/>
+    <ToolbarSpacer/>
+    <Button text="Back" press=".goDashboard"/>
+  </Toolbar>
+
+  <Avatar displayShape="Circle" initials="{user>/name}"/>
+
+  <Label text="Name"/>
+  <Input value="{user>/name}"/>
+
+  <Label text="Email"/>
+  <Input value="{user>/email}" editable="false"/>
+
+  <Label text="Role"/>
+  <Text text="{user>/role}"/>
+
+  <Button text="Logout" press=".onLogout" type="Reject"/>
+
+</VBox>
+</mvc:View>

@@ -1,0 +1,61 @@
+<mvc:View
+  controllerName="employee.onboarding.employee.onboarding.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:viz.data="sap.viz.ui5.data"
+  xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+<VBox class="sapUiMediumMargin">
+
+  <!-- Top Bar -->
+  <Toolbar>
+    <Title text="Dashboard"/>
+    <ToolbarSpacer/>
+    <Button text="Profile" press=".goProfile"/>
+    <Button text="Employees" press=".goEmployees"/>
+  </Toolbar>
+
+  <!-- KPI CARDS -->
+  <HBox justifyContent="SpaceAround">
+
+    <GenericTile header="Total Employees"
+      subheader="{= ${/employees}.length }"/>
+
+    <GenericTile header="Pending"
+      subheader="{= ${/employees}.filter(e => e.status !== 'Onboarded').length }"/>
+
+    <GenericTile header="Onboarded"
+      subheader="{= ${/employees}.filter(e => e.status === 'Onboarded').length }"/>
+
+  </HBox>
+
+  <!-- CHART -->
+  <Panel headerText="Employee per Department">
+
+    <viz:VizFrame height="400px" vizType="column">
+      <viz:dataset>
+        <viz.data:FlattenedDataset data="{chart>/data}">
+
+          <viz.data:dimensions>
+            <viz.data:DimensionDefinition name="Department" value="{dept}"/>
+          </viz.data:dimensions>
+
+          <viz.data:measures>
+            <viz.data:MeasureDefinition name="Employees" value="{count}"/>
+          </viz.data:measures>
+
+        </viz.data:FlattenedDataset>
+      </viz:dataset>
+
+      <viz:feeds>
+        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Employees"/>
+        <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Department"/>
+      </viz:feeds>
+
+    </viz:VizFrame>
+
+  </Panel>
+
+</VBox>
+</mvc:View>

@@ -1,0 +1,52 @@
+<mvc:View
+  controllerName="employee.onboarding.employee.onboarding.controller.Employee"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+<VBox class="sapUiMediumMargin">
+
+  <Toolbar>
+    <Title text="Employee Management"/>
+    <ToolbarSpacer/>
+    <SearchField liveChange=".onSearch"/>
+  </Toolbar>
+
+  <Table id="empTable" items="{/employees}">
+
+    <columns>
+      <Column><Text text="Name"/></Column>
+      <Column><Text text="Department"/></Column>
+      <Column><Text text="Status"/></Column>
+      <Column><Text text="Actions"/></Column>
+    </columns>
+
+    <items>
+      <ColumnListItem>
+        <cells>
+
+          <Text text="{name}"/>
+          <Text text="{department}"/>
+
+          <ObjectStatus text="{status}"/>
+
+          <HBox>
+            <Button icon="sap-icon://edit" press=".onEdit"/>
+            <Button icon="sap-icon://delete" press=".onDelete"/>
+          </HBox>
+
+        </cells>
+      </ColumnListItem>
+    </items>
+
+  </Table>
+
+  <!-- ADD FORM -->
+  <Title text="Add Employee"/>
+
+  <Input id="name" placeholder="Name"/>
+  <Input id="dept" placeholder="Department"/>
+
+  <Button text="Add Employee" press=".onAdd" type="Emphasized"/>
+
+</VBox>
+</mvc:View>
